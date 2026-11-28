@@ -89,8 +89,11 @@ Off by default. Set `ANTHROPIC_API_KEY` and the stock page starts using Claude, 
 Market context (`server/sources/macro.js`): US Treasury yields, Polymarket odds for rates and
 recession, the US economic calendar, and the stock's sector ETF (the only one that feeds the forecast).
 
+The **connections page** (`#/connections`, `server/status.js`) probes every source live from the
+server that is running the site and shows which respond, what came back and how fast.
+
 ## Layout
 
-- `server/` – Express API (`/api/movers`, `/api/stock/:symbol`, `/api/search`, `/api/track-record`, `/api/ai/status`), sources, analysis and the Claude layer
+- `server/` – Express API (`/api/movers`, `/api/stock/:symbol`, `/api/search`, `/api/track-record`, `/api/ai/status`, `/api/connections`), sources, analysis and the Claude layer
 - `src/` – React (Vite) client
 - `test/` – unit tests for indicators, sentiment, event parsing and the forecast model

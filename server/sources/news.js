@@ -51,6 +51,9 @@ async function query(q) {
 const NOISE = /stock price, news, quote|price today|overview -|stock quote|historical prices|options chain/i;
 
 /** Headlines for a symbol: general coverage plus a product/launch-focused query. */
+/** Individual feeds, exposed for the connection status page. */
+export const newsSources = { google: (q) => query(q), bing: (q) => bing(q), nasdaq: (symbol) => nasdaqNews(symbol) };
+
 export const shortName = (symbol, companyName) =>
   (companyName || symbol)
     .replace(/,?\s+(Inc|Corp|Corporation|Ltd|Limited|PLC|Holdings|Group|Co|Company|N\.V\.|S\.A\.)\.?.*$/i, '')

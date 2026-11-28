@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
+import { getConnections } from './status.js';
 import { getAiStatus, getMoversWithForecast, getStock, getTrackRecord, normalizeSymbol, search } from './service.js';
 
 const app = express();
@@ -20,6 +21,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.get('/api/movers', wrap(() => getMoversWithForecast()));
 app.get('/api/track-record', wrap(() => getTrackRecord()));
 app.get('/api/ai/status', wrap(() => getAiStatus()));
+app.get('/api/connections', wrap((req) => getConnections({ fresh: Boolean(req.query.fresh) })));
 app.get(
   '/api/search',
   wrap((req) => {

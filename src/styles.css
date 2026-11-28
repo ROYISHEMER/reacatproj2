@@ -128,3 +128,9 @@ td { overflow-wrap: anywhere; }
 .gauge { position: relative; height: 10px; border-radius: 5px; margin: 14px 0 4px; background: linear-gradient(to right, var(--series), var(--flat-bg) 50%, #eb6834); }
 .gauge i { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--ink); outline: 2px solid var(--surface); }
 .gauge-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); direction: rtl; flex-direction: row-reverse; }
+
+.btn { padding: 6px 14px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); border-radius: 8px; font: inherit; font-size: .88rem; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: default; }
+.code { background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: .85rem/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; text-align: left; margin: 0 0 8px; }
+html[dir="rtl"] .kv dd[dir="ltr"] { text-align: right; }
+code.inline { display: inline-block; white-space: nowrap; font: .85em ui-monospace, Menlo, Consolas, monospace; background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
